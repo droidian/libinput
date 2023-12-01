@@ -1804,12 +1804,6 @@ print_device_quirks(struct record_device *dev)
 	if (stat(dev->devnode, &st) < 0)
 		return;
 
-	if (builddir_lookup(NULL)) {
-		setenv("LIBINPUT_QUIRKS_DIR", LIBINPUT_QUIRKS_SRCDIR, 0);
-		data_path = LIBINPUT_QUIRKS_SRCDIR;
-		override_file = NULL;
-	}
-
 	_unref_(quirks_context) *quirks =
 		quirks_init_subsystem(data_path,
 				      override_file,

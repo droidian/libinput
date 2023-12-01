@@ -613,13 +613,6 @@ tools_open_device(const char **paths,
 	return steal(&li);
 }
 
-static void
-tools_setenv_quirks_dir(void)
-{
-	if (builddir_lookup(NULL))
-		setenv("LIBINPUT_QUIRKS_DIR", LIBINPUT_QUIRKS_SRCDIR, 0);
-}
-
 struct libinput *
 tools_open_backend(enum tools_backend which,
 		   const char **seat_or_device,
@@ -629,8 +622,6 @@ tools_open_backend(enum tools_backend which,
 		   char **plugin_paths)
 {
 	struct libinput *li;
-
-	tools_setenv_quirks_dir();
 
 	switch (which) {
 	case BACKEND_UDEV:
